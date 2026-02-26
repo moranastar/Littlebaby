@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine</title>
+
+<style>
+body{
+  margin:0;
+  padding:0;
+  background: linear-gradient(to bottom, #000000, #1a001a);
+  overflow:hidden;
+  font-family: Arial, sans-serif;
+  text-align:center;
+  color:white;
+}
+
+/* Floating flowers */
+.flower{
+  position:absolute;
+  font-size:25px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform: translateY(100vh); opacity:1;}
+  100%{transform: translateY(-10vh); opacity:0;}
+}
+
+/* Rottweiler */
+#dog{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:70px;
+  cursor:pointer;
+}
+
+/* Envelope */
+#envelope{
+  display:none;
+  font-size:80px;
+  cursor:pointer;
+  margin-top:50px;
+}
+
+/* Letter */
+#letter{
+  display:none;
+  background:white;
+  color:black;
+  padding:20px;
+  border-radius:15px;
+  width:80%;
+  max-width:300px;
+  margin:20px auto;
+}
+
+/* Buttons */
+button{
+  padding:10px 20px;
+  margin:10px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+}
+
+#no{
+  background:grey;
+  color:white;
+  position:relative;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Rottweiler -->
+<div id="dog" onclick="showEnvelope()">
+🐶
+<br>
+<span style="font-size:14px;">Roxy</span>
+</div>
+
+<!-- Envelope -->
+<div id="envelope" onclick="openLetter()">💌</div>
+
+<!-- Letter -->
+<div id="letter">
+<h3>To My Special One 💖</h3>
+<p>
+From the moment I met you, my world felt different.  
+You are my favourite person, my happiness, and my everything.  
+Will you be my Valentine? 🌹
+</p>
+
+<button id="yes" onclick="sayYes()">Yes 💕</button>
+<button id="no" onmouseover="moveNo()">No 😜</button>
+</div>
+
+<script>
+
+/* Flowers */
+for(let i=0;i<25;i++){
+  let flower=document.createElement("div");
+  flower.className="flower";
+  flower.innerHTML="🌸";
+  flower.style.left=Math.random()*100+"vw";
+  flower.style.animationDuration=(Math.random()*3+3)+"s";
+  document.body.appendChild(flower);
+}
+
+/* Show envelope */
+function showEnvelope(){
+  document.getElementById("dog").style.display="none";
+  document.getElementById("envelope").style.display="block";
+}
+
+/* Open letter */
+function openLetter(){
+  document.getElementById("envelope").style.display="none";
+  document.getElementById("letter").style.display="block";
+}
+
+/* Yes button */
+function sayYes(){
+  alert("YAYYY 💕 I love youuuuu!");
+}
+
+/* No button runs away */
+function moveNo(){
+  let btn=document.getElementById("no");
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*80+"%";
+  btn.style.top=Math.random()*80+"%";
+}
+
+</script>
+
+</body>
+</html>
